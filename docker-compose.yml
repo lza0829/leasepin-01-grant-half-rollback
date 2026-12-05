@@ -1,0 +1,17 @@
+name: leasepin
+services:
+  backend:
+    build: ./backend
+    ports: ["12930:12930"]
+    volumes:
+      - leasepin_data:/data
+      - ./fixtures:/fixtures:ro
+    environment:
+      数据目录: /data
+      预置目录: /fixtures
+  frontend:
+    build: ./frontend
+    ports: ["7930:80"]
+    depends_on: [backend]
+volumes:
+  leasepin_data:
