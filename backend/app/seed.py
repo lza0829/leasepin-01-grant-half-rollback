@@ -26,6 +26,24 @@ CREATE TABLE IF NOT EXISTS 争址阱(
 CREATE TABLE IF NOT EXISTS 主机谱(
   谱号 TEXT PRIMARY KEY, 主机指纹 TEXT, 末址 TEXT, 在线 TEXT
 );
+CREATE TABLE IF NOT EXISTS 砍半证(
+  证号 TEXT PRIMARY KEY,
+  砍半世代 INTEGER NOT NULL,
+  段号 TEXT NOT NULL,
+  笺号 TEXT NOT NULL,
+  主机指纹 TEXT,
+  地址 TEXT,
+  牒号 TEXT,
+  残活数 INTEGER NOT NULL DEFAULT 0,
+  票据指纹 TEXT NOT NULL,
+  证态 TEXT NOT NULL DEFAULT '立',
+  袋名 TEXT,
+  残态轴 TEXT NOT NULL DEFAULT '租牒本活行清残当家',
+  备注文 TEXT,
+  建时 TEXT NOT NULL,
+  清时 TEXT,
+  清牒数 INTEGER NOT NULL DEFAULT 0
+);
 """
 
 
@@ -39,6 +57,10 @@ def 初始化库() -> None:
         con.execute("INSERT INTO 元(键,值) VALUES('砍半脏','0')")
     if not con.execute("SELECT 1 FROM 元 WHERE 键='下一址'").fetchone():
         con.execute("INSERT INTO 元(键,值) VALUES('下一址','10')")
+    if not con.execute("SELECT 1 FROM 元 WHERE 键='砍半世代'").fetchone():
+        con.execute("INSERT INTO 元(键,值) VALUES('砍半世代','0')")
+    if not con.execute("SELECT 1 FROM 元 WHERE 键='砍半证序'").fetchone():
+        con.execute("INSERT INTO 元(键,值) VALUES('砍半证序','0')")
     fx = Path(os.environ.get("预置目录", str(Path(__file__).resolve().parents[2] / "fixtures")))
     pref = fx / "预置段.json"
     if pref.exists():

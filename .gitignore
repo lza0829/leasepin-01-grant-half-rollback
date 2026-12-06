@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Node / 前端构建
+node_modules/
+frontend/dist/
+
+# 本地运行时数据目录（验收测试统一走 tmp_path + 数据目录 注入）
+data-smoke/
+backend/data-smoke/
+*.db-wal
+*.db-shm
+*.db-journal
+
+# 编辑器 / 系统
+.DS_Store
+*.swp
